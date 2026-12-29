@@ -15,6 +15,9 @@ dotnet run --project benchmarks/Pgm.Benchmarks -c Release -f net10.0 -- --filter
 dotnet run --project benchmarks/Pgm.Benchmarks -c Release -f net10.0 -- --filter '*' --job Dry
 ```
 
+Use `-f net11.0` to run on .NET 11. That target uses the BenchmarkDotNet
+0.16.0-preview.2 tooling because the stable 0.15.8 release does not recognize .NET 11.
+
 Filter by name, e.g. `--filter '*Checksum*'`. Results are written to `BenchmarkDotNet.Artifacts/`.
 
 ## Benchmarks

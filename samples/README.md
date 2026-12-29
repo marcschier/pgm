@@ -6,10 +6,10 @@ A tiny console demo in [`Pgm.Samples/`](Pgm.Samples): one `PgmPublisher` sends t
 ## Run
 
 ```shell
-dotnet run --project samples/Pgm.Samples -c Release
+dotnet run --project samples/Pgm.Samples -c Release -f net11.0
 ```
 
-(Requires the .NET 10 SDK; the sample targets `net10.0`.)
+Build with the .NET 11 SDK. Use `-f net10.0` to run the sample on the .NET 10 runtime.
 
 ## Expected output
 

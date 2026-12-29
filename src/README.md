@@ -20,4 +20,4 @@ over UDP. Everything below the public facade is layered so each concern is indep
 `PgmPublisher` / `PgmSubscriber` and their options compose the layers; `PgmAddressConversion` and `PgmNetworkDefaults`
 are small helpers. See the [API reference](../docs/api.md) and [architecture](../docs/architecture.md).
 
-TFMs: `netstandard2.0;netstandard2.1;net8.0;net9.0;net10.0`; NativeAOT-clean on net8+.
+TFMs: `netstandard2.0;netstandard2.1;net8.0;net9.0;net10.0;net11.0`; NativeAOT-clean on net8+.

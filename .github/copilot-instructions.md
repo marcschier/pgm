@@ -15,7 +15,7 @@ dependency. Treat this file as the source of truth for conventions before genera
 
 ## Target frameworks
 
-`netstandard2.0;netstandard2.1;net8.0;net9.0;net10.0`. Use the fast modern APIs (`Span`, `BinaryPrimitives`,
+`netstandard2.0;netstandard2.1;net8.0;net9.0;net10.0;net11.0`. Use the fast modern APIs (`Span`, `BinaryPrimitives`,
 `Memory`-based sockets) on net8+ and guard with `#if NET8_0_OR_GREATER`, falling back to polyfills/`ArrayPool` on
 netstandard. Keep everything reflection-free and AOT-clean.
 
@@ -31,13 +31,14 @@ netstandard. Keep everything reflection-free and AOT-clean.
 
 ```shell
 dotnet build Pgm.slnx -c Release
-dotnet test tests/Pgm.Tests/Pgm.Tests.csproj -c Release -f net10.0   # or -f net8.0
+dotnet test --project tests/Pgm.Tests/Pgm.Tests.csproj -c Release
 dotnet format Pgm.slnx --verify-no-changes --severity warn
 pwsh -NoProfile -File eng/check-line-length.ps1
 ```
 
-NativeAOT gate: `dotnet publish tests/Pgm.Tests/Pgm.Tests.csproj -c Release -f net10.0 -r <rid> -p:AotTest=true`,
-then run the native binary. Coverage gate ≥ 85% lines. New Windows-created files: convert CRLF→LF before formatting.
+NativeAOT gate: `dotnet publish tests/Pgm.Tests/Pgm.Tests.csproj -c Release -f <tfm> -r <rid> -p:AotTest=true`,
+then run the native binary for `net10.0` and `net11.0`. Coverage gate ≥ 85% lines. New Windows-created files:
+convert CRLF→LF before formatting.
 
 ## Testing
 
