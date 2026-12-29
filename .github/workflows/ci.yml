@@ -33,6 +33,7 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.101
       - name: Restore
         run: dotnet restore Pgm.slnx
       - name: Build
@@ -70,16 +71,22 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.101
       - name: Publish test suite as NativeAOT
-        run: >
-          dotnet publish tests/Pgm.Tests/Pgm.Tests.csproj
-          -c Release -f net10.0 -r ${{ matrix.rid }} -p:AotTest=true
+        shell: bash
+        run: |
+          for framework in net10.0 net11.0; do
+            dotnet publish tests/Pgm.Tests/Pgm.Tests.csproj \
+              -c Release -f "$framework" -r ${{ matrix.rid }} -p:AotTest=true
+          done
       - name: Run native test binary
         shell: bash
         run: |
-          exe="tests/Pgm.Tests/bin/Release/net10.0/${{ matrix.rid }}/publish/Pgm.Tests"
-          if [ "${{ runner.os }}" = "Windows" ]; then exe="${exe}.exe"; fi
-          "$exe"
+          for framework in net10.0 net11.0; do
+            exe="tests/Pgm.Tests/bin/Release/$framework/${{ matrix.rid }}/publish/Pgm.Tests"
+            if [ "${{ runner.os }}" = "Windows" ]; then exe="${exe}.exe"; fi
+            "$exe"
+          done
 
   coverage:
     name: coverage gate
@@ -94,6 +101,7 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.101
       - name: Test with coverage
         run: >
           dotnet test tests/Pgm.Tests/Pgm.Tests.csproj -c Release -f net10.0
@@ -119,9 +127,15 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
-      - name: Run benchmarks (smoke)
+            11.0.101
+      - name: Run benchmarks (net10.0 smoke)
         run: >
           dotnet run --project benchmarks/Pgm.Benchmarks -c Release -f net10.0
+          -- --filter '*' --job Dry
+
+      - name: Run benchmarks (net11.0 smoke)
+        run: >
+          dotnet run --project benchmarks/Pgm.Benchmarks -c Release -f net11.0
           -- --filter '*' --job Dry
 
   publish-github:
@@ -142,6 +156,7 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.101
       - name: Pack
         run: dotnet pack src/Pgm/Pgm.csproj -c Release -o artifacts
       - name: Push to GitHub Packages

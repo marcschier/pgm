@@ -15,14 +15,15 @@ mirror `src/Pgm`, so a test lives beside the area it covers.
 ## Run
 
 ```shell
-dotnet test tests/Pgm.Tests/Pgm.Tests.csproj -c Release -f net10.0   # or -f net8.0
+dotnet test --project tests/Pgm.Tests/Pgm.Tests.csproj -c Release
 ```
 
-The suite must also pass as a **NativeAOT** binary and keep line coverage ≥ 85%:
+The suite must also pass as a **NativeAOT** binary on both `net10.0` and `net11.0` and keep line coverage ≥ 85%.
+For example, to run the .NET 11 NativeAOT suite on Windows:
 
 ```shell
-dotnet publish tests/Pgm.Tests/Pgm.Tests.csproj -c Release -f net10.0 -r win-x64 -p:AotTest=true
-tests/Pgm.Tests/bin/Release/net10.0/win-x64/publish/Pgm.Tests.exe
+dotnet publish tests/Pgm.Tests/Pgm.Tests.csproj -c Release -f net11.0 -r win-x64 -p:AotTest=true
+tests/Pgm.Tests/bin/Release/net11.0/win-x64/publish/Pgm.Tests.exe
 ```
 
 `AotTest=true` enables `PublishAot`; run the published native executable to qualify the suite.
